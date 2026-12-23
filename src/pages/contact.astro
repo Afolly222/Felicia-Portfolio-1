@@ -1,10 +1,259 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const links = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, external: false },
+  { label: 'LinkedIn', value: 'Felicia Adeogun', href: site.linkedin, external: true },
+  { label: 'Instagram', value: '@lehmonaid_ng', href: site.instagram, external: true },
+];
 ---
 
-<BaseLayout title="Contact" description="Get in touch with Felicia Adeogun.">
-  <section style="max-width:1280px;margin:0 auto;padding:4rem 1.5rem;">
-    <h1>Contact</h1>
-    <p style="color:var(--color-text-secondary)">Contact page coming in Stage 8.</p>
+<BaseLayout title="Contact" description="Get in touch with Felicia Adeogun about projects, collaborations and opportunities.">
+  <section class="contact">
+    <div class="info">
+      <p class="eyebrow">Contact</p>
+      <h1>CONTACT</h1>
+      <p class="lead">Got a project, an idea, or just want to say hello? <em>Let's talk.</em></p>
+
+      <dl class="links">
+        {links.map((l) => (
+          <div>
+            <dt>{l.label}</dt>
+            <dd>
+              <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>
+                {l.value} <span aria-hidden="true">{l.external ? '↗' : '→'}</span>
+              </a>
+            </dd>
+          </div>
+        ))}
+        <div>
+          <dt>Based in</dt>
+          <dd class="plain">{site.location}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form
+      id="contact-form"
+      class="form"
+      name="contact"
+      method="POST"
+      action="/thanks/"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="trap" aria-hidden="true">
+        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="7" required></textarea>
+      </div>
+
+      <button class="submit" type="submit">Send message <span aria-hidden="true">→</span></button>
+    </form>
   </section>
 </BaseLayout>
+
+<script>
+  // Stops double-sending by disabling the button once the form is submitted
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  form?.addEventListener('submit', () => {
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending…';
+    }
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && button) {
+      button.disabled = false;
+      button.innerHTML = 'Send message <span aria-hidden="true">→</span>';
+    }
+  });
+</script>
+
+<style>
+  .contact {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+    align-items: start;
+  }
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    margin: 0 0 2.5rem;
+    max-width: 30rem;
+    color: #d4d4d4;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  .lead em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.25em;
+    color: var(--color-text-primary);
+  }
+
+  /* Contact details */
+  .links {
+    margin: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .links > div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .links dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    padding-top: 0.2rem;
+  }
+  .links dd {
+    margin: 0;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+  .links a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border);
+    transition: border-color 0.2s ease;
+  }
+  .links a:hover {
+    border-color: var(--color-text-primary);
+  }
+  .links a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  /* Form */
+  .form {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-border);
+    background: #0f0f0f;
+  }
+  .trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .field {
+    margin-bottom: 1.5rem;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+  .field input:hover,
+  .field textarea:hover {
+    border-color: #4a4a4a;
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-color: var(--color-text-primary);
+  }
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 1.75rem;
+    background: var(--color-text-primary);
+    color: var(--color-bg);
+    border: 1px solid var(--color-text-primary);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+  }
+  .submit:hover {
+    background: transparent;
+    color: var(--color-text-primary);
+  }
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .submit:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 860px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .links > div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    .submit {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

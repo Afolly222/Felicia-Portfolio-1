@@ -1,10 +1,359 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+import { about } from '../data/about';
+
+const all = (await getCollection('disciplines')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const mains = all.filter((d) => !d.data.parent);
+const specialisations = all.filter((d) => d.data.parent);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<BaseLayout title="About" description="About Felicia Adeogun.">
-  <section style="max-width:1280px;margin:0 auto;padding:4rem 1.5rem;">
-    <h1>About</h1>
-    <p style="color:var(--color-text-secondary)">About page coming in Stage 7.</p>
+<BaseLayout title="About" description="About Felicia Adeogun, a digital creative drawn to ideas that take an unexpected turn, working across visual design, motion and digital experiences.">
+  <!-- ABOUT ME -->
+  <section class="intro" aria-labelledby="about-title">
+    <div class="photo">
+      {site.photo ? (
+        <img src={site.photo} alt="Portrait of Felicia Adeogun" fetchpriority="high" decoding="async" />
+      ) : (
+        <span class="mono" aria-hidden="true">FA</span>
+      )}
+    </div>
+
+    <div class="intro-text">
+      <p class="eyebrow">{site.location}</p>
+      <h1 id="about-title">ABOUT ME</h1>
+      {about.bio.map((p, i) => (
+        <p class={i === 0 ? 'bio lead' : 'bio'}>{p}</p>
+      ))}
+      <p class="closing">{about.closing}</p>
+      <div class="cta">
+        <a class="btn primary" href="/work">View My Work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="/contact">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <figure class="pull reveal">
+    <blockquote>
+      <p>{about.pullQuote}</p>
+    </blockquote>
+  </figure>
+
+  <!-- WHERE I WORK -->
+  <section class="section reveal" aria-labelledby="work-title">
+    <p class="eyebrow">01 — Where I work</p>
+    <h2 id="work-title">What I work across</h2>
+    <ol class="disc-list">
+      {mains.map((d, i) => (
+        <li>
+          <a href={`/work#${d.id}`}>
+            <span class="num">{pad(i + 1)}</span>
+            <span class="name">{d.data.name}</span>
+            <span class="blurb">
+              {specialisations
+                .filter((s) => s.data.parent === d.id)
+                .map((s) => s.data.name)
+                .join(' · ')}
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="section cta-block reveal" aria-labelledby="contact-title">
+    <p class="eyebrow">02 — Contact</p>
+    <h2 id="contact-title">Let's make something <em>worth watching.</em></h2>
+    <div class="cta">
+      <a class="btn primary" href="/contact">Contact Me <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Scroll reveal (shows everything immediately if reduced motion is on)
+  document.documentElement.classList.add('js');
+  const els = document.querySelectorAll<HTMLElement>('.reveal');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  /* INTRO */
+  .intro {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 0;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .photo {
+    position: sticky;
+    top: 6rem;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--color-border);
+    background: linear-gradient(160deg, #161616, #0d0d0d);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    animation: fade 0.8s ease both;
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mono {
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #2a2a2a;
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  h1 {
+    margin: 0 0 2rem;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .bio {
+    margin: 0 0 1.4rem;
+    max-width: 38rem;
+    color: #d4d4d4;
+    font-size: 1.1rem;
+    line-height: 1.75;
+  }
+  .bio.lead {
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.5;
+    color: var(--color-text-primary);
+  }
+  .closing {
+    margin: 2rem 0 0;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    line-height: 1.2;
+  }
+  .intro-text .cta {
+    margin-top: 2.25rem;
+  }
+
+  /* PULL QUOTE */
+  .pull {
+    max-width: 1280px;
+    margin: clamp(4rem, 9vw, 7rem) auto 0;
+    padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem;
+    border-block: 1px solid var(--color-border);
+  }
+  .pull blockquote {
+    margin: 0 auto;
+    max-width: 52rem;
+  }
+  .pull p {
+    margin: 0;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* BUTTONS */
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.5rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn:hover {
+    border-color: var(--color-text-primary);
+  }
+  .btn.primary {
+    background: var(--color-text-primary);
+    color: var(--color-bg);
+    border-color: var(--color-text-primary);
+  }
+  .btn.primary:hover {
+    background: transparent;
+    color: var(--color-text-primary);
+  }
+  .arr {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .btn:hover .arr {
+    transform: translateX(5px);
+  }
+  .btn:focus-visible,
+  .disc-list a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(4rem, 9vw, 7rem) 1.5rem 0;
+  }
+  .section h2 {
+    margin: 0 0 2rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .reveal {
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(html.js) .reveal:not(.in) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  /* WHERE I WORK */
+  .disc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .disc-list li {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .disc-list a {
+    display: grid;
+    grid-template-columns: 3.5rem 1.2fr 1.6fr 2rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.6rem 0;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: padding-left 0.3s ease;
+  }
+  .disc-list a:hover {
+    padding-left: 0.8rem;
+  }
+  .num {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .name {
+    font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .blurb {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .go {
+    justify-self: end;
+    transition: transform 0.3s ease;
+  }
+  .disc-list a:hover .go {
+    transform: translateX(6px);
+  }
+
+  /* CONTACT CTA */
+  .cta-block {
+    text-align: center;
+    padding-bottom: 2rem;
+  }
+  .cta-block h2 {
+    max-width: 18ch;
+    margin: 0 auto 2.5rem;
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+  }
+  .cta-block h2 em {
+    font-size: 1.08em;
+  }
+  .cta-block .cta {
+    justify-content: center;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    .photo {
+      position: static;
+      max-width: 22rem;
+    }
+    .disc-list a {
+      grid-template-columns: 2.5rem 1fr 1.5rem;
+      row-gap: 0.4rem;
+    }
+    .blurb {
+      grid-column: 2 / 3;
+      grid-row: 2;
+    }
+  }
+  @media (max-width: 560px) {
+    .cta .btn {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+</style>

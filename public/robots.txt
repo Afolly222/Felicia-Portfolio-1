@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://feliciaadeogun-portfolio.netlify.app/sitemap-index.xml

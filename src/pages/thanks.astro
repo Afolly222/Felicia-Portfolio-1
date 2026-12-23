@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Message sent" description="Thanks for getting in touch." noindex>
+  <section class="thanks">
+    <p class="eyebrow">Message sent</p>
+    <h1>THANK <em>you.</em></h1>
+    <p class="lead">Your message is on its way to me. I'll get back to you as soon as I can.</p>
+    <div class="cta">
+      <a class="btn primary" href="/work">View My Work <span aria-hidden="true">→</span></a>
+      <a class="btn" href="/">Back Home</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(4rem, 10vw, 8rem) 1.5rem 0;
+  }
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  h1 em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.08em;
+  }
+  .lead {
+    margin: 0 0 2.5rem;
+    max-width: 32rem;
+    color: #d4d4d4;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.5rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn:hover {
+    border-color: var(--color-text-primary);
+  }
+  .btn.primary {
+    background: var(--color-text-primary);
+    color: var(--color-bg);
+    border-color: var(--color-text-primary);
+  }
+  .btn.primary:hover {
+    background: transparent;
+    color: var(--color-text-primary);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+</style>

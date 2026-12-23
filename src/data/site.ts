@@ -1,33 +1,25 @@
-export const site = {
+﻿export const site = {
   name: 'Felicia Adeogun',
   location: 'Lagos, Nigeria',
   role: 'Digital Creative & Strategist',
 
-  // TODO: change these to your real details
   email: 'afolly000@gmail.com',
   linkedin: 'https://www.linkedin.com/in/felicia-adeogun-aa8ba2357?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
-  instagram: 'hhttps://www.instagram.com/lehmonaid_ng?utm_source=qr',
+  instagram: 'https://www.instagram.com/lehmonaid_ng?utm_source=qr',
 
   intro:
-    'Creative designer, editor and storyteller working across design, video, motion and digital marketing.',
+    'Working across creative design, digital product and experience design, media and content production, and marketing and communications.',
 
-  // Showreel: put your video in public/videos and set the path, e.g. '/videos/showreel.mp4'
-  // Leave empty until you have one.
-  showreel: {
-    video: '"C:\Users\felic\OneDrive\Desktop\SIDEWORK\videos\Vetiva ad.mp4"',
-    poster: '"C:\Users\felic\OneDrive\Desktop\SIDEWORK\GRAPHICS\magazine- Aura.png"', // e.g. '/images/showreel-poster.jpg'
+  // Showreel: the video lives in public/videos, the thumbnail in public/images
+   showreel: {
+    video: '/videos/vetiva-ad.mp4',
+    poster: '/images/vetiva-ad-thumbnail.png',
   },
 
+  // Shown in the About preview on the homepage
   aboutPreview:
-    "I'm a creative based in Lagos, studying Information Science at Pan-Atlantic University. I work across design, video, motion and digital marketing, turning ideas and audience insight into visuals people remember.",
+    "I am a digital creative with a thing for ideas that take an unexpected turn. I enjoy exploring how design, storytelling, and technology can come together to create something beyond what people are used to seeing.",
 
-  // Your photo: put it in public/images and set the path, e.g. '/images/felicia.jpg'
-  photo: '"C:\Users\felic\OneDrive\Desktop\SIDEWORK\profiles\IMG_6948.PNG"',
+  // Your photo (file lives in public/images)
+  photo: '/images/felicia.png',
 };
-
-
-
-
-
-
-

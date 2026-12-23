@@ -4,16 +4,18 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 
 const all = (await getCollection('disciplines')).sort(
-  (a, b) => a.data.order - b.data.order
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
 );
 const mains = all.filter((d) => !d.data.parent);
 const subsOf = (id: string) => all.filter((d) => d.data.parent === id);
 const byId = Object.fromEntries(all.map((d) => [d.id, d]));
 const mainOf = (slug: string) => byId[slug]?.data.parent ?? slug;
 
-const projects = (await getCollection('projects')).sort(
-  (a, b) => b.data.year - a.data.year
-);
+const projects = (await getCollection('projects')).sort((a, b) => {
+  const ya = Number(a.data.year) || 0;
+  const yb = Number(b.data.year) || 0;
+  return yb - ya;
+});
 ---
 
 <BaseLayout title="Work" description="Selected work by Felicia Adeogun across creative design, digital product design, media production and marketing.">
@@ -39,18 +41,23 @@ const projects = (await getCollection('projects')).sort(
       </div>
     ))}
 
-    <div class="grid">
+    <div class="masonry">
       {projects.map((p) => (
         <div class="item" data-main={mainOf(p.data.discipline)} data-sub={p.data.discipline}>
           <ProjectCard
             title={p.data.title}
             slug={p.data.slug}
-            disciplineName={byId[p.data.discipline]?.data.name ?? p.data.discipline}
-            disciplineSlug={p.data.discipline}
+            discipline={p.data.discipline}
+            disciplineName={p.data.disciplineName ?? byId[p.data.discipline]?.data.name ?? p.data.discipline}
             year={p.data.year}
             description={p.data.description}
             tools={p.data.tools}
+            type={p.data.type}
+            hasPrototype={Boolean(p.data.prototype)}
             coverImage={p.data.coverImage}
+            thumbWidth={p.data.thumbWidth}
+            thumbHeight={p.data.thumbHeight}
+            thumbRatio={p.data.thumbRatio}
           />
         </div>
       ))}
@@ -191,21 +198,29 @@ const projects = (await getCollection('projects')).sort(
     color: var(--color-text-primary);
     border-bottom-color: var(--color-accent);
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
+  .masonry {
+    column-count: 3;
+    column-gap: 1.5rem;
     margin-top: 2.5rem;
   }
-  .item > :global(.card) {
-    height: 100%;
+  .item {
+    break-inside: avoid;
   }
   .empty {
     color: var(--color-text-secondary);
     padding: 3rem 0;
   }
 
+  @media (max-width: 980px) {
+    .masonry {
+      column-count: 2;
+    }
+  }
+
   @media (max-width: 600px) {
+    .masonry {
+      column-count: 1;
+    }
     .filters {
       flex-wrap: nowrap;
       overflow-x: auto;
