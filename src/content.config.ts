@@ -36,6 +36,8 @@ const projects = defineCollection({
     description: z.string().default(''),
     writeup: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
+    figmaUrl: z.string().nullable().optional().default(null),
+    prototypeUrl: z.string().nullable().optional().default(null),
     type: z.enum(['image', 'video', 'folder']),
     images: z.array(z.string()).default([]),
     videos: z.array(z.string()).default([]),

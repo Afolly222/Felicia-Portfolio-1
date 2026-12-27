@@ -60,8 +60,6 @@ const DISCIPLINE_ALIASES = new Map([
   ['video-editing', 'video-editing'],
   ['video', 'video-editing'],
   ['videos', 'video-editing'],
-  ['filmmaking', 'filmmaking'],
-  ['film', 'filmmaking'],
   ['content creation', 'content-creation'],
   ['content-creation', 'content-creation'],
   ['content', 'content-creation'],
@@ -149,6 +147,8 @@ function parseInfoTxt(content, fallbackTitle) {
     description: '',
     writeup: [],
     featured: false,
+    figmaUrl: '',
+    prototypeUrl: '',
   };
 
   const lines = content.replace(/\r\n/g, '\n').split('\n');
@@ -164,17 +164,19 @@ function parseInfoTxt(content, fallbackTitle) {
         inHeader = false;
         continue;
       }
-      const match = trimmed.match(/^([A-Za-z]+)\s*:\s*(.*)$/);
+      const match = trimmed.match(/^([A-Za-z\s]+)\s*:\s*(.*)$/);
       if (match) {
-        const key = match[1].toLowerCase();
+        const key = match[1].trim().toLowerCase();
         const val = match[2].trim();
         if (key === 'title' && val) data.title = val;
         else if (key === 'year') data.year = val;
         else if (key === 'role') data.role = val;
         else if (key === 'tools') {
           data.tools = val ? val.split(',').map((t) => t.trim()).filter(Boolean) : [];
-        } else if (key === 'description') data.description = val;
+        } else if (key === 'description' || key === 'summary') data.description = val;
         else if (key === 'featured') data.featured = /^(true|yes|1)$/i.test(val);
+        else if (key === 'figma url' || key === 'figma') data.figmaUrl = val;
+        else if (key === 'prototype url' || key === 'prototype') data.prototypeUrl = val;
         continue;
       } else {
         inHeader = false;
@@ -183,7 +185,7 @@ function parseInfoTxt(content, fallbackTitle) {
     bodyLines.push(rawLine);
   }
 
-  const bodyText = bodyLines.join('\n').trim();
+  const bodyText= bodyLines.join('\n').trim();
   if (bodyText) {
     data.writeup = bodyText
       .split(/\n\s*\n+/)

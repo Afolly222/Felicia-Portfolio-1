@@ -1,0 +1,6 @@
+Title: Rental Viewing Planner
+Category: UI/UX Design
+Tools: Figma
+Summary: A mobile scheduling app designed to help prospective renters browse available properties, pick viewing time slots, organize daily viewing routes, and receive clear appointment confirmations in one calm, structured flow.
+Figma URL: https://www.figma.com/design/cqnPSApC2hz4RB8qLy5W78/Untitled?node-id=0-1&t=OhTIe8lmwRulaISv-1
+Prototype URL: https://www.figma.com/proto/reLICqSOn8ELWXRlS3HTk1/Portfolio-Design?node-id=132-127&p=f&viewport=0%2C100%2C0.5&t=z1guqXzmI9ErSZEy-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=132%3A2&page-id=114%3A2

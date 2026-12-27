@@ -1,0 +1,6 @@
+Title: QUEUE — Salon Walk-In
+Category: UI/UX Design
+Tools: Figma
+Summary: A 4-screen mobile walk-in queue concept for The Studio Salon that lets customers check live wait times before visiting, select a service, reserve spot A014 remotely, track their position in real time, and receive an alert when it is their turn—designed for simplicity and zero technical friction.
+Figma URL: https://www.figma.com/design/reLICqSOn8ELWXRlS3HTk1/Portfolio-Design?node-id=106-160&t=VEBkA0nyQkMygL9w-1
+Prototype URL: https://www.figma.com/proto/reLICqSOn8ELWXRlS3HTk1/Portfolio-Design?page-id=106%3A2&node-id=106-3&p=f&viewport=120%2C40%2C0.23&t=45udStM1n2qXtG6M-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=106%3A3

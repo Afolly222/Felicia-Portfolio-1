@@ -1,0 +1,6 @@
+Title: Revived E-Commerce
+Category: UI/UX Design
+Tools: Figma
+Summary: A refined e-commerce experience built around calm editorial typography and intuitive navigation—streamlining product discovery, collection browsing, and checkout across desktop and mobile views.
+Figma URL: https://www.figma.com/design/NCvWXxxYfZonJufhyQpTzF/Untitled?node-id=0-1&t=YjNmeWqHUJ23Cz8z-1
+Prototype URL: https://vivid-number-85649451.figma.site/

@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, prev, next } = Astro.props;
-const p = entry.data;
+const p = entry.data as any;
 
 const disciplines = await getCollection('disciplines');
 const byId = Object.fromEntries(disciplines.map((d) => [d.id, d]));
@@ -31,6 +31,9 @@ const facts = [
   p.year ? { label: 'Year', value: p.year } : null,
   p.role ? { label: 'Role', value: p.role } : null,
 ].filter(Boolean) as { label: string; value: string }[];
+
+const isUiUxCaseStudy = p.discipline === 'ui-ux-design' || Boolean(p.figmaUrl || p.prototypeUrl);
+const prototypeSrc = p.prototypeUrl || p.prototype?.src || '';
 ---
 
 <BaseLayout title={p.title} description={p.description || `${p.title} — ${discName}`} image={p.coverImage}>
@@ -43,9 +46,9 @@ const facts = [
       </nav>
 
       <h1>{p.title}</h1>
-      {p.description && <p class="lead">{p.description}</p>}
+      {!isUiUxCaseStudy && p.description && <p class="lead">{p.description}</p>}
 
-      {p.prototype && (
+      {!isUiUxCaseStudy && p.prototype && (
         <div class="actions">
           <button
             class="btn primary"
@@ -65,12 +68,12 @@ const facts = [
             <dd>{f.value}</dd>
           </div>
         ))}
-        {p.tools.length > 0 && (
+        {p.tools?.length > 0 && (
           <div class="tools">
             <dt>Tools</dt>
             <dd>
               <ul>
-                {p.tools.map((t) => <li>{t}</li>)}
+                {p.tools.map((t: string) => <li>{t}</li>)}
               </ul>
             </dd>
           </div>
@@ -78,55 +81,113 @@ const facts = [
       </dl>
     </header>
 
-    <!-- MEDIA BY PROJECT TYPE -->
-    <section class="media-stage">
-      {p.type === 'image' && p.images[0] && (
-        <div class="single-media">
-          <img src={p.images[0]} alt={p.title} fetchpriority="high" />
+    {isUiUxCaseStudy ? (
+      <section class="case-study-grid">
+        <div class="case-left">
+          {p.figmaUrl ? (
+            <a
+              href={p.figmaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="case-thumb-link"
+              title="Open view-only Figma design"
+            >
+              <img src={p.coverImage} alt={`${p.title} preview`} fetchpriority="high" />
+            </a>
+          ) : (
+            <div class="case-thumb-wrap">
+              <img src={p.coverImage} alt={`${p.title} preview`} fetchpriority="high" />
+            </div>
+          )}
         </div>
-      )}
 
-      {p.type === 'video' && p.videos[0] && (
-        <div class="single-media">
-          <video controls playsinline preload="metadata" poster={p.coverImage}>
-            <source src={p.videos[0]} />
-            Your browser can't play this video.
-          </video>
+        <div class="case-right">
+          <h2>Overview</h2>
+          {p.description && <p class="case-summary">{p.description}</p>}
+
+          {p.writeup?.length > 0 && (
+            <div class="case-writeup">
+              {p.writeup.map((para: string) => <p>{para}</p>)}
+            </div>
+          )}
+
+          {(p.figmaUrl || prototypeSrc) && (
+            <div class="case-actions">
+              {p.figmaUrl && (
+                <a
+                  href={p.figmaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn secondary"
+                >
+                  View Figma Design
+                </a>
+              )}
+
+              {prototypeSrc && (
+                <button
+                  class="btn primary"
+                  type="button"
+                  id="open-prototype"
+                  data-src={prototypeSrc}
+                >
+                  View Interactive Prototype →
+                </button>
+              )}
+            </div>
+          )}
         </div>
-      )}
+      </section>
+    ) : (
+      <>
+        <section class="media-stage">
+          {p.type === 'image' && p.images[0] && (
+            <div class="single-media">
+              <img src={p.images[0]} alt={p.title} fetchpriority="high" />
+            </div>
+          )}
 
-      {p.type === 'folder' && (
-        <div class="case-study-stack">
-          {p.videos.map((vid) => (
+          {p.type === 'video' && p.videos[0] && (
             <div class="single-media">
               <video controls playsinline preload="metadata" poster={p.coverImage}>
-                <source src={vid} />
+                <source src={p.videos[0]} />
                 Your browser can't play this video.
               </video>
             </div>
-          ))}
-          {p.images.map((img, i) => (
-            <figure class="screen-frame">
-              <img
-                src={img}
-                alt={`${p.title} screen ${i + 1}`}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            </figure>
-          ))}
-        </div>
-      )}
-    </section>
+          )}
 
-    <!-- WRITE-UP (from the .txt file) -->
-    {p.writeup.length > 0 && (
-      <div class="prose">
-        {p.writeup.map((para) => <p>{para}</p>)}
-      </div>
+          {p.type === 'folder' && (
+            <div class="case-study-stack">
+              {p.videos.map((vid: string) => (
+                <div class="single-media">
+                  <video controls playsinline preload="metadata" poster={p.coverImage}>
+                    <source src={vid} />
+                    Your browser can't play this video.
+                  </video>
+                </div>
+              ))}
+              {p.images.map((img: string, i: number) => (
+                <figure class="screen-frame">
+                  <img
+                    src={img}
+                    alt={`${p.title} screen ${i + 1}`}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </figure>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {p.writeup.length > 0 && (
+          <div class="prose">
+            {p.writeup.map((para: string) => <p>{para}</p>)}
+          </div>
+        )}
+      </>
     )}
 
-    <!-- PREVIOUS / BACK / NEXT (same discipline) -->
     <nav class="pager" aria-label="Project navigation">
       {prev ? (
         <a class="pager-link prev" href={`/projects/${prev.data.slug}/`} rel="prev">
@@ -146,7 +207,7 @@ const facts = [
     </nav>
   </article>
 
-  {p.prototype && (
+  {prototypeSrc && (
     <dialog id="prototype-dialog" class="proto-dialog" aria-label={`${p.title} interactive prototype`}>
       <div class="dialog-bar">
         <span class="dialog-title">{p.title} — Interactive Prototype</span>
@@ -155,7 +216,12 @@ const facts = [
         </button>
       </div>
       <div class="dialog-body">
-        <iframe id="prototype-frame" title={`${p.title} Prototype`} allowfullscreen></iframe>
+        <iframe
+          id="prototype-frame"
+          title={`${p.title} Prototype`}
+          allowfullscreen
+          sandbox="allow-scripts allow-same-origin"
+        ></iframe>
       </div>
     </dialog>
   )}
@@ -250,6 +316,7 @@ const facts = [
     letter-spacing: 0.14em;
     text-transform: uppercase;
     cursor: pointer;
+    background: transparent;
     transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   }
   .btn.primary {
@@ -260,6 +327,9 @@ const facts = [
   .btn.primary:hover {
     background: transparent;
     color: var(--color-text-primary);
+  }
+  .btn.secondary:hover {
+    border-color: var(--color-text-primary);
   }
   a:focus-visible,
   button:focus-visible {
@@ -301,6 +371,59 @@ const facts = [
     font-size: 0.78rem;
     font-weight: 500;
     color: var(--color-text-primary);
+  }
+
+  .case-study-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: start;
+    margin: 2rem 0 3rem;
+  }
+  .case-thumb-link,
+  .case-thumb-wrap {
+    display: block;
+    border: 1px solid var(--color-border);
+    background: #101010;
+    overflow: hidden;
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+  }
+  .case-thumb-link:hover {
+    border-color: var(--color-text-primary);
+    opacity: 0.96;
+  }
+  .case-thumb-link img,
+  .case-thumb-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .case-right h2 {
+    margin: 0 0 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  .case-summary {
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text-primary);
+  }
+  .case-writeup p {
+    margin: 0 0 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    font-size: 1rem;
+  }
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
   }
 
   .media-stage {
@@ -391,7 +514,6 @@ const facts = [
     border-color: var(--color-text-primary);
   }
 
-  /* PROTOTYPE DIALOG */
   .proto-dialog {
     width: min(94vw, 1200px);
     height: 88vh;
@@ -438,6 +560,12 @@ const facts = [
     border: 0;
   }
 
+  @media (max-width: 900px) {
+    .case-study-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
   @media (max-width: 720px) {
     .project {
       padding-top: 1.75rem;
