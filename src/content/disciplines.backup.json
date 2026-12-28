@@ -1,0 +1,97 @@
+[
+  {
+    "id": "creative-design",
+    "name": "Creative Design",
+    "description": "Visual identity, graphic design, motion, and 3D work.",
+    "order": 1
+  },
+  {
+    "id": "graphic-design",
+    "name": "Graphic Design",
+    "description": "Posters, flyers, social graphics, and visual layouts.",
+    "order": 2,
+    "parent": "creative-design"
+  },
+  {
+    "id": "motion-graphics",
+    "name": "Motion Graphics",
+    "description": "Animated graphics, kinetic typography, and visual loops.",
+    "order": 3,
+    "parent": "creative-design"
+  },
+  {
+    "id": "3d-design",
+    "name": "3D Design",
+    "description": "Three-dimensional renders, scenes, and visual experiments.",
+    "order": 4,
+    "parent": "creative-design"
+  },
+  {
+    "id": "digital-product-experience-design",
+    "name": "Digital Product & Experience Design",
+    "description": "Interfaces, user experiences, and digital products.",
+    "order": 5
+  },
+  {
+    "id": "ui-ux-design",
+    "name": "UI/UX Design",
+    "description": "User flows, wireframes, interface systems, and prototypes.",
+    "order": 6,
+    "parent": "digital-product-experience-design"
+  },
+  {
+    "id": "product-design",
+    "name": "Product Design",
+    "description": "End-to-end digital product thinking and design.",
+    "order": 7,
+    "parent": "digital-product-experience-design"
+  },
+  {
+    "id": "media-content-production",
+    "name": "Media & Content Production",
+    "description": "Video editing, filmmaking, and digital content creation.",
+    "order": 8
+  },
+  {
+    "id": "video-editing",
+    "name": "Video Editing",
+    "description": "Pacing, cuts, colour, and sound for commercial and social video.",
+    "order": 9,
+    "parent": "media-content-production"
+  },
+
+  {
+    "id": "content-creation",
+    "name": "Content Creation",
+    "description": "Short-form and long-form digital media tailored for audiences.",
+    "order": 10,
+    "parent": "media-content-production"
+  },
+  {
+    "id": "marketing-communications",
+    "name": "Marketing & Communications",
+    "description": "Brand positioning, digital campaigns, and content strategy.",
+    "order": 11
+  },
+  {
+    "id": "digital-marketing",
+    "name": "Digital Marketing",
+    "description": "Campaign planning, audience growth, and online promotion.",
+    "order": 12,
+    "parent": "marketing-communications"
+  },
+  {
+    "id": "branding",
+    "name": "Branding",
+    "description": "Brand strategy, tone, and cohesive visual systems.",
+    "order": 13,
+    "parent": "marketing-communications"
+  },
+  {
+    "id": "content-strategy",
+    "name": "Content Strategy",
+    "description": "Editorial direction, messaging pillars, and content systems.",
+    "order": 14,
+    "parent": "marketing-communications"
+  }
+]

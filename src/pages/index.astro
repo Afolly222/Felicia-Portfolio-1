@@ -15,7 +15,15 @@ const allProjects = (await getCollection('projects')).sort(
 );
 
 const featured = allProjects.filter((p) => p.data.featured);
-const selected = (featured.length ? featured : allProjects).slice(0, 3);
+const preferredSlugs = [
+  'ui-ux-design-queue-salon-walk-in',
+  'ui-ux-design-rental-viewing-planner',
+  'ui-ux-design-revived-ecommerce'
+];
+const picked = preferredSlugs
+  .map((slug) => allProjects.find((p) => p.data.slug === slug))
+  .filter(Boolean);
+const selected = (picked.length === 3 ? picked : (featured.length ? featured : allProjects)).slice(0, 3);
 
 const nameBySlug = Object.fromEntries(
   allDisciplines.map((d) => [d.id, d.data.name])
