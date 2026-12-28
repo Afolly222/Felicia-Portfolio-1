@@ -1,5 +1,11 @@
 [
   {
+    "id": "creative-design",
+    "name": "Creative Design",
+    "description": "Visual identity, graphic design, motion, and 3D work.",
+    "order": 1
+  },
+  {
     "id": "graphic-design",
     "name": "Graphic Design",
     "description": "Posters, flyers, social graphics, and visual layouts.",
@@ -14,6 +20,12 @@
     "parent": "creative-design"
   },
   {
+    "id": "digital-product-experience-design",
+    "name": "Digital Product & Experience Design",
+    "description": "Interfaces, user experiences, and digital products.",
+    "order": 5
+  },
+  {
     "id": "ui-ux-design",
     "name": "UI/UX Design",
     "description": "User flows, wireframes, interface systems, and prototypes.",
@@ -21,11 +33,23 @@
     "parent": "digital-product-experience-design"
   },
   {
+    "id": "media-content-production",
+    "name": "Media & Content Production",
+    "description": "Video editing, filmmaking, and digital content creation.",
+    "order": 8
+  },
+  {
     "id": "video-editing",
     "name": "Video Editing",
     "description": "Pacing, cuts, colour, and sound for commercial and social video.",
     "order": 9,
     "parent": "media-content-production"
+  },
+  {
+    "id": "marketing-communications",
+    "name": "Marketing & Communications",
+    "description": "Brand positioning, digital campaigns, and content strategy.",
+    "order": 11
   },
   {
     "id": "digital-marketing",
