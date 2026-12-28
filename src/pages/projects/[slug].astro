@@ -33,7 +33,10 @@ const facts = [
 ].filter(Boolean) as { label: string; value: string }[];
 
 const isUiUxCaseStudy = p.discipline === 'ui-ux-design' || Boolean(p.figmaUrl || p.prototypeUrl);
-const prototypeSrc = p.prototypeUrl || p.prototype?.src || '';
+const rawProto = p.prototypeUrl || p.prototype?.src || '';
+const prototypeSrc = rawProto.includes('figma.com/proto/')
+  ? 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(rawProto)
+  : rawProto;
 ---
 
 <BaseLayout title={p.title} description={p.description || `${p.title} — ${discName}`} image={p.coverImage}>
